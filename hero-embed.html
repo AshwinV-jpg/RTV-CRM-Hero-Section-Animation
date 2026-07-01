@@ -25,9 +25,10 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    /* Responsive height: 320px on narrow screens, ~32% of viewport width
-       elsewhere, capped at 560px on huge monitors. */
-    height: clamp(320px, 32vw, 560px);
+    /* Container is intentionally shorter than the tallest card at every
+       viewport width, so `overflow: hidden` clips each card at its bottom
+       edge — no transparent space below the animation at any screen size. */
+    height: clamp(240px, 26vw, 440px);
   }
   .rtv-hero__card {
     position: absolute;
