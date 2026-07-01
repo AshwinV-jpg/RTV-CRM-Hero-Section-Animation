@@ -1,0 +1,115 @@
+<!--
+  RTV Plus — Hero carousel, portable HTML/CSS embed.
+
+  How to use in WordPress:
+  1. In WP admin, go to Media → Add New. Upload these three dashboard images
+     (from src/imports/ in this project):
+       - screen-c.png  (Opportunities pipeline)
+       - screen-a.png  (Calendar & scheduling)
+       - screen-b.png  (Automation workflows)
+     After each upload, copy the file URL from the sidebar (looks like
+     https://your-site.com/wp-content/uploads/2026/07/screen-c.png).
+
+  2. In the page/post editor, add a "Custom HTML" block. Paste EVERYTHING
+     below (including <style> and <script>). Save/publish.
+
+  3. Replace the three IMG_URL_1 / IMG_URL_2 / IMG_URL_3 placeholders below
+     with the three URLs from step 1.
+
+  That's it — the animation is pure CSS, no JavaScript required.
+-->
+
+<style>
+  /* All selectors scoped to .rtv-hero to avoid clashing with the WP theme */
+  .rtv-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    /* Responsive height: 320px on narrow screens, ~32% of viewport width
+       elsewhere, capped at 560px on huge monitors. */
+    height: clamp(320px, 32vw, 560px);
+  }
+  .rtv-hero__card {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    /* Card width: 440px min, 52% of viewport, 900px max */
+    width: clamp(440px, 52vw, 900px);
+    animation: rtv-hero-orbit 12s linear infinite;
+    transform-origin: top center;
+    will-change: transform;
+  }
+  .rtv-hero__frame {
+    border-radius: 16px 16px 0 0;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 12px 12px 0;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-bottom: none;
+    box-shadow: 0 28px 55px -18px rgba(15, 32, 70, 0.45);
+  }
+  .rtv-hero__screen {
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    aspect-ratio: 1918 / 990;
+  }
+  .rtv-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+
+  /* Offset each of the three cards by 1/3 of the 12 s cycle (= -4s each)
+     so at any moment one card is at centre and the others are at the sides */
+  .rtv-hero__card:nth-child(1) { animation-delay: 0s; }
+  .rtv-hero__card:nth-child(2) { animation-delay: -4s; }
+  .rtv-hero__card:nth-child(3) { animation-delay: -8s; }
+
+  /* One 12-second cycle: hold at centre → slide right → travel across back → slide left → back to centre */
+  @keyframes rtv-hero-orbit {
+    /* CENTRE — held for the first ~2.6s (biggest, in front) */
+    0%      { transform: translate(-50%, 0%)  scale(1.25); z-index: 31; }
+    21.667% { transform: translate(-50%, 0%)  scale(1.25); z-index: 31; }
+    /* slide right, sink & shrink (behind glass) */
+    33.333% { transform: translate(-2%, 45%)  scale(0.80); z-index: 9;  }
+    /* RIGHT — held still */
+    55%     { transform: translate(-2%, 45%)  scale(0.80); z-index: 9;  }
+    /* travel right → left along the back (smallest at centre-back) */
+    60.833% { transform: translate(-50%, 55%) scale(0.70); z-index: 9;  }
+    66.667% { transform: translate(-98%, 45%) scale(0.80); z-index: 9;  }
+    /* LEFT — held still */
+    88.333% { transform: translate(-98%, 45%) scale(0.80); z-index: 9;  }
+    /* rise back to centre */
+    100%    { transform: translate(-50%, 0%)  scale(1.25); z-index: 31; }
+  }
+
+  /* Respect users who prefer no motion — freeze the composed layout */
+  @media (prefers-reduced-motion: reduce) {
+    .rtv-hero__card { animation-play-state: paused; }
+  }
+</style>
+
+<div class="rtv-hero" aria-label="RTV CRM dashboard carousel">
+  <div class="rtv-hero__card">
+    <div class="rtv-hero__frame">
+      <div class="rtv-hero__screen">
+        <img class="rtv-hero__img" src="images/screen-c.png" alt="RTV CRM — Opportunities pipeline" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="rtv-hero__card">
+    <div class="rtv-hero__frame">
+      <div class="rtv-hero__screen">
+        <img class="rtv-hero__img" src="images/screen-a.png" alt="RTV CRM — Calendar & scheduling" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="rtv-hero__card">
+    <div class="rtv-hero__frame">
+      <div class="rtv-hero__screen">
+        <img class="rtv-hero__img" src="images/screen-b.png" alt="RTV CRM — Automation workflows" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
